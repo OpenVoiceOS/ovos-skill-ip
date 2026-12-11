@@ -1,7 +1,6 @@
 """Golden rows route to their intent on the m2v prototype pipeline, and
 negative rows reach no intent of this skill."""
 import json
-import os
 from pathlib import Path
 
 import pytest
@@ -26,13 +25,7 @@ _booted = {}
 
 
 @pytest.fixture(scope="module")
-def engine_for(tmp_path_factory):
-    # The skill registers what_ssid and wifi_signal only when iwlist is on PATH.
-    bin_dir = tmp_path_factory.mktemp("bin")
-    iwlist = bin_dir / "iwlist"
-    iwlist.write_text("#!/bin/sh\nexit 0\n")
-    iwlist.chmod(0o755)
-
+def engine_for():
     def engine(lang):
         if lang not in _booted:
             for minicroft in _booted.values():
@@ -41,9 +34,7 @@ def engine_for(tmp_path_factory):
             _booted[lang] = get_prototype_minicroft([SKILL_ID], lang=lang)
         return _booted[lang].intents.pipeline_plugins["ovos-m2v-prototype-pipeline"]
 
-    with pytest.MonkeyPatch.context() as patch:
-        patch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
-        yield engine
+    yield engine
     for minicroft in _booted.values():
         minicroft.stop()
 

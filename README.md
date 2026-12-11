@@ -9,6 +9,9 @@ This skill reports the [IP address](https://en.wikipedia.org/wiki/IP_address) of
 pip install ovos-skill-ip
 ```
 
+## Requirements
+The skill asks the PHAL of the device for its network information. The device needs [ovos-PHAL-plugin-network-manager](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-network-manager), or a plugin with the same bus API (`ovos.phal.nm.get.info`). On a HiveMind satellite, allow the response message on the server: `hivemind-core allow-msg ovos.phal.nm.get.info.response <node_id>`.
+
 ## Examples
 * "What's your network address?"
 * "What's your IP address?"

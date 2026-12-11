@@ -12,53 +12,37 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-import re
-from shutil import which
-from subprocess import check_output, CalledProcessError
-
 import requests
-from ifaddr import get_adapters
 from ovos_workshop.decorators import intent_handler
 from ovos_workshop.skills import OVOSSkill
 
 PUBLIC_IP_URL = "https://api.ipify.org"
 PUBLIC_IP_TIMEOUT = 3
-
-
-def get_ifaces(ignore_list=None):
-    """ Build a dict with device names and their associated ip address.
-
-    Arguments:
-        ignore_list(list): list of devices to ignore. Defaults to "lo"
-
-    Returns:
-        (dict) with device names as keys and ip addresses as value.
-    """
-    ignore_list = ignore_list or ['lo']
-    res = {}
-    for iface in get_adapters():
-        # ignore "lo" (the local loopback)
-        if iface.ips and iface.name not in ignore_list:
-            for addr in iface.ips:
-                if addr.is_IPv4:
-                    res[iface.nice_name] = addr.ip
-                    break
-    return res
+NETWORK_INFO_TIMEOUT = 3
 
 
 class IPSkill(OVOSSkill):
 
-    def initialize(self):
-        # Only register the SSID intents if iwlist is installed on the system
-        if which("iwlist"):  # TODO - use bus events to get this info, not iwlist
-            self.register_intent_file("what_ssid.intent",
-                                      self.handle_SSID_query)
-            self.register_intent_file("wifi_signal.intent",
-                                      self.handle_wifi_signal_query)
+    def get_network_info(self, message):
+        """Ask the PHAL of the device that heard the utterance for its network.
+
+        Returns:
+            (dict or None) {"interfaces": {device: ipv4}, "ssid": str or None,
+            "signal": int or None}, or None when no PHAL answers.
+        """
+        response = self.bus.wait_for_response(
+            message.reply("ovos.phal.nm.get.info"),
+            "ovos.phal.nm.get.info.response",
+            timeout=NETWORK_INFO_TIMEOUT)
+        return response.data if response else None
 
     @intent_handler("ip.intent")
     def handle_query_IP(self, message):
-        addr = get_ifaces()
+        info = self.get_network_info(message)
+        if info is None:
+            self.speak_dialog("network_info_unavailable")
+            return
+        addr = dict(info["interfaces"])
         dot = self.dialog_renderer.render("dot")
 
         if len(addr) == 0:
@@ -84,61 +68,30 @@ class IPSkill(OVOSSkill):
         self.enclosure.activate_mouth_events()
         self.enclosure.mouth_reset()
 
-    def scan_wifi(self):
-        """ Shell out to iwlist and parse the ESSID and signal quality of
-        the currently connected network.
-
-        Returns:
-            (str or None) ssid, (str or None) signal quality
-        """
-        ssid = None
-        quality = None
-        scanoutput = check_output(["iwlist", "wlan0", "scan"]).decode("utf-8")
-        for line in scanoutput.splitlines():
-            line = line.strip()
-            if line.startswith("ESSID"):
-                ssid = line.split('"')[1]
-            match = re.search(r"Quality=(\S+)", line)
-            if match:
-                quality = match.group(1)
-        return ssid, quality
-
+    @intent_handler("what_ssid.intent")
     def handle_SSID_query(self, message):
-        addr = get_ifaces()
-        ssid = None
-        if len(addr) == 0:
+        info = self.get_network_info(message)
+        if info is None:
+            self.speak_dialog("network_info_unavailable")
+        elif not info["interfaces"]:
             self.speak_dialog("no_network_connection")
-            return
+        elif info["ssid"]:
+            self.speak(info["ssid"])
+        else:
+            self.speak_dialog("ethernet_connection")
 
-        # TODO - use bus api for PHAL network manager that reports this instead
-        try:
-            ssid, _ = self.scan_wifi()
-        except CalledProcessError:
-            # Computer has no wlan0
-            pass
-        finally:
-            if ssid:
-                self.speak(ssid)
-            else:
-                self.speak_dialog("ethernet_connection")
-
+    @intent_handler("wifi_signal.intent")
     def handle_wifi_signal_query(self, message):
-        addr = get_ifaces()
-        quality = None
-        if len(addr) == 0:
+        info = self.get_network_info(message)
+        if info is None:
+            self.speak_dialog("network_info_unavailable")
+        elif not info["interfaces"]:
             self.speak_dialog("no_network_connection")
-            return
-
-        try:
-            _, quality = self.scan_wifi()
-        except CalledProcessError:
-            # Computer has no wlan0
-            pass
-        finally:
-            if quality:
-                self.speak_dialog("wifi_signal_quality", {"quality": quality})
-            else:
-                self.speak_dialog("ethernet_connection")
+        elif info["signal"] is not None:
+            self.speak_dialog("wifi_signal_quality",
+                              {"quality": f"{info['signal']}%"})
+        else:
+            self.speak_dialog("ethernet_connection")
 
     @intent_handler("public_ip.intent")
     def handle_query_public_IP(self, message):
@@ -158,7 +111,11 @@ class IPSkill(OVOSSkill):
     @intent_handler("last_ip_digits.intent")
     def handle_query_last_part_IP(self, message):
         ip = None
-        addr = get_ifaces()
+        info = self.get_network_info(message)
+        if info is None:
+            self.speak_dialog("network_info_unavailable")
+            return
+        addr = info["interfaces"]
         if len(addr) == 0:
             self.speak_dialog("no_network_connection")
             return

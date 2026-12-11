@@ -3,18 +3,12 @@
 Each case routes an utterance and then checks what the handler said: every
 ``speak`` names a dialog the handler may use, its text is one rendering of
 that dialog file on disk with the data the message carries, and the address
-in that data is one this host has, read with ``ifaddr`` and not with the
-skill's own helper.
-
-The ``what_ssid.intent`` and ``wifi_signal.intent`` handlers only register
-when ``iwlist`` is present on the host; their routing tests skip without it.
+in that data is the one a stand-in for the PHAL network manager answers.
 """
 import re
 from pathlib import Path
-from shutil import which
-from unittest import TestCase, skipUnless
+from unittest import TestCase
 
-from ifaddr import get_adapters
 from ovos_bus_client.message import Message
 from ovos_bus_client.session import Session
 from ovos_spec_tools.expansion import expand
@@ -47,9 +41,7 @@ def _renderings(dialog: str, slots: dict) -> set:
             for variant in _variants(dialog)}
 
 
-def _host_ipv4() -> dict:
-    return {adapter.nice_name: ip.ip for adapter in get_adapters()
-            if adapter.name != "lo" for ip in adapter.ips if ip.is_IPv4}
+PHAL_INFO = {"interfaces": {"wlan0": "192.168.7.9"}, "ssid": "Home", "signal": 70}
 
 
 class _IntentRoutingMixin:
@@ -58,6 +50,9 @@ class _IntentRoutingMixin:
     @classmethod
     def setUpClass(cls):
         cls.minicroft = get_prototype_minicroft([SKILL_ID], lang=LANG)
+        bus = cls.minicroft.bus
+        bus.on("ovos.phal.nm.get.info",
+               lambda message: bus.emit(message.response(PHAL_INFO)))
 
     @classmethod
     def tearDownClass(cls):
@@ -86,7 +81,7 @@ class _IntentRoutingMixin:
     def _assert_spoke_own_dialog(self, utterance: str, intent_name: str, messages: list):
         speaks = [m for m in messages if m.msg_type in ("speak", "ovos.utterance.speak")]
         self.assertTrue(speaks, f"{utterance!r} routed to {intent_name} and said nothing")
-        host = _host_ipv4()
+        host = PHAL_INFO["interfaces"]
         for speak in speaks:
             meta = speak.data.get("meta", {})
             dialog, slots = meta.get("dialog"), meta.get("data", {})
@@ -164,7 +159,6 @@ class TestPublicIPIntent(_IntentRoutingMixin, TestCase):
         self._assert_intent("tell me my outside ip", "public_ip")
 
 
-@skipUnless(which("iwlist"), "what.ssid.intent only registers when iwlist is present")
 class TestWifiPhrasings(_IntentRoutingMixin, TestCase):
     """what.ssid.intent — additional phrasings for the wifi/network name."""
 
@@ -182,7 +176,6 @@ class TestWifiPhrasings(_IntentRoutingMixin, TestCase):
         self._assert_intent("what network am I on", "what_ssid.intent")
 
 
-@skipUnless(which("iwlist"), "wifi_signal.intent only registers when iwlist is present")
 class TestWifiSignalIntent(_IntentRoutingMixin, TestCase):
     """wifi_signal.intent — report the wifi signal strength."""
 
