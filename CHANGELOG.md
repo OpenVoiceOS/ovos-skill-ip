@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.9.1a1](https://github.com/OpenVoiceOS/ovos-skill-ip/tree/0.9.1a1) (2026-12-11)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ip/compare/0.9.0a6...0.9.1a1)
+
+**Merged pull requests:**
+
+- fix: ask the device PHAL for its IP and Wi-Fi, so satellites report their own [\#115](https://github.com/OpenVoiceOS/ovos-skill-ip/pull/115) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- translate\(da-DK\): extend what\_ssid.intent [\#114](https://github.com/OpenVoiceOS/ovos-skill-ip/pull/114) ([andlo](https://github.com/andlo))
+
 ## [0.9.0a6](https://github.com/OpenVoiceOS/ovos-skill-ip/tree/0.9.0a6) (2026-10-29)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ip/compare/0.9.0a5...0.9.0a6)
@@ -404,16 +413,10 @@
 **Merged pull requests:**
 
 - Add Catalan translation [\#13](https://github.com/OpenVoiceOS/ovos-skill-ip/pull/13) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
-- Add Catalan translation [\#12](https://github.com/OpenVoiceOS/ovos-skill-ip/pull/12) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
-- Add Catalan translation [\#11](https://github.com/OpenVoiceOS/ovos-skill-ip/pull/11) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 
 ## [0.2.1](https://github.com/OpenVoiceOS/ovos-skill-ip/tree/0.2.1) (2024-09-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ip/compare/0.2.1a1...0.2.1)
-
-**Merged pull requests:**
-
-- Release 0.2.1a1 [\#10](https://github.com/OpenVoiceOS/ovos-skill-ip/pull/10) ([github-actions[bot]](https://github.com/apps/github-actions))
 
 ## [0.2.1a1](https://github.com/OpenVoiceOS/ovos-skill-ip/tree/0.2.1a1) (2024-09-23)
 
