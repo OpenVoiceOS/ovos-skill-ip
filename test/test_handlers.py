@@ -94,12 +94,26 @@ class TestNetworkInfoFromPHAL(unittest.TestCase):
             skill, _ = self._ask("handle_query_IP", None)
         skill.speak_dialog.assert_called_once_with("network_info_unavailable")
 
-    def test_request_carries_the_session_of_the_utterance(self):
-        _, seen = self._ask("handle_query_IP",
-                            {"interfaces": {}, "ssid": None, "signal": None},
-                            session_id="satellite-42")
+    def test_request_carries_the_session_and_swaps_source_and_destination(self):
+        skill = _make_skill()
+        seen = []
+
+        def respond(message):
+            seen.append(message)
+            skill.bus.emit(message.response(
+                {"interfaces": {}, "ssid": None, "signal": None}))
+
+        skill.bus.on("ovos.phal.nm.get.info", respond)
+        utterance = Message("recognizer_loop:utterance", {},
+                            {"source": "sat::1",
+                             "destination": "hivemind-ovos-agent-plugin",
+                             "session": Session("satellite-42").serialize()})
+        skill.handle_query_IP(utterance)
         self.assertEqual(len(seen), 1)
-        self.assertEqual(seen[0].context["session"]["session_id"], "satellite-42")
+        context = seen[0].context
+        self.assertEqual(context["session"]["session_id"], "satellite-42")
+        self.assertEqual(context["destination"], "sat::1")
+        self.assertEqual(context["source"], "hivemind-ovos-agent-plugin")
 
     def test_ssid_spoken(self):
         skill, _ = self._ask("handle_SSID_query",

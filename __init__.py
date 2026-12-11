@@ -31,7 +31,7 @@ class IPSkill(OVOSSkill):
             "signal": int or None}, or None when no PHAL answers.
         """
         response = self.bus.wait_for_response(
-            message.forward("ovos.phal.nm.get.info"),
+            message.reply("ovos.phal.nm.get.info"),
             "ovos.phal.nm.get.info.response",
             timeout=NETWORK_INFO_TIMEOUT)
         return response.data if response else None
