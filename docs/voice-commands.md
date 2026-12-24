@@ -24,7 +24,7 @@ The files in `locale/<language>/` hold the sentences and the answers.
 
 ## Local IP address
 
-The skill asks PHAL for the addresses of the device (see [bus messages](bus-messages.md)).
+The skill asks PHAL for the addresses of the machine that runs OpenVoiceOS (see [bus messages](bus-messages.md)).
 
 - With one network device, the skill says its address.
 - With more than one network device, the skill says each address with the name of the device. The list can hold virtual devices, for example Docker bridges ([issue #32](https://github.com/OpenVoiceOS/ovos-skill-ip/issues/32)).
@@ -45,7 +45,7 @@ For the network name, the skill says the name that PHAL gives. For the signal, i
 
 ## Public IP address
 
-The skill asks `https://api.ipify.org` and waits a maximum of 3 seconds. If the request fails, the answer is "I could not reach the internet to check the public address".
+The skill asks `https://api.ipify.org`. The request has a timeout of 3 seconds. The timeout applies to each connection attempt and to each wait for data. It does not limit the total time. If the request fails, the answer is "I could not reach the internet to check the public address".
 
 The request comes from the machine that runs the skill. The answer is the public address of the network of that machine. On HiveMind, that machine is the server, not the satellite.
 

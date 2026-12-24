@@ -133,7 +133,7 @@ check({c[0].strip("`") for c in rows(bus, "Response data")} == keys, "response k
 for cells in rows(bus, "Request and response"):
     check(f'"{cells[0].strip("`")}"' in source, f"message not in __init__.py: {cells[0]}")
 check(f"maximum of {constants['NETWORK_INFO_TIMEOUT']} seconds" in bus, "PHAL timeout")
-check(f"maximum of {constants['PUBLIC_IP_TIMEOUT']} seconds" in voice, "public IP timeout")
+check(f"timeout of {constants['PUBLIC_IP_TIMEOUT']} seconds" in voice, "public IP timeout")
 check(constants["PUBLIC_IP_URL"] in voice and constants["PUBLIC_IP_URL"] in readme, "public IP URL")
 check(f"`{skill_id}`" in voice, "skill id")
 example = json.loads(bus.split("```json\n")[1].split("```")[0])

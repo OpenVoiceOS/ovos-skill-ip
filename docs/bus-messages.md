@@ -1,7 +1,7 @@
 # Bus messages
 
 <!-- agent-hint
-covers: the PHAL request and response, and the HiveMind setup
+covers: the PHAL request and response, and the limit on HiveMind
 source: __init__.py, test/test_handlers.py
 generated: no
 verify: python3 docs/check_examples.py
@@ -17,7 +17,7 @@ This page is for you if you write a network plugin for PHAL or use a HiveMind sa
 | `ovos.phal.nm.get.info` | The skill sends it |
 | `ovos.phal.nm.get.info.response` | A PHAL plugin sends it |
 
-The skill makes the request with `message.reply`. The request keeps the session of the utterance and swaps `source` and `destination`. The skill waits a maximum of 3 seconds for the response.
+The skill makes the request with `message.reply`. The request keeps the session of the intent message. It swaps the `source` and `destination` of that message. The skill waits a maximum of 3 seconds for the response.
 
 Four intents use this request: `ip.intent`, `last_ip_digits.intent`, `what_ssid.intent` and `wifi_signal.intent`.
 
@@ -39,15 +39,7 @@ Example:
 
 ## HiveMind
 
-On HiveMind, the skill runs on the server. The `destination` of the request is the satellite that sent the utterance. The satellite needs PHAL and the network plugin.
-
-The response goes from the satellite to the server, so the server must permit that message type. Run this command on the server:
-
-```bash
-hivemind-core allow-msg ovos.phal.nm.get.info.response <node_id>
-```
-
-The skill takes the first response that arrives on the server bus. If PHAL on the server also has the network plugin, it answers the same request. The skill can then report the network of the server. To get the data of the satellite, do not install the plugin on the server.
+On HiveMind, the skill runs on the server. The request does not reach the satellite. If PHAL on the server has the network plugin, the skill reports the network of the server. If it does not, the skill cannot get the network data. See [Errors](voice-commands.md#errors).
 
 ---
 

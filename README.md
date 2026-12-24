@@ -20,14 +20,14 @@ Run the command in the environment that runs OpenVoiceOS, and restart OpenVoiceO
 
 ## Needs
 
-- A network plugin for PHAL on the device that hears you. The skill uses [ovos-PHAL-plugin-network-manager](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-network-manager), or a plugin with the same [bus messages](docs/bus-messages.md). That plugin needs `nmcli`. The public IP question does not use the plugin.
+- A network plugin for PHAL on the machine that runs OpenVoiceOS. The skill uses [ovos-PHAL-plugin-network-manager](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-network-manager), or a plugin with the same [bus messages](docs/bus-messages.md). That plugin needs `nmcli`. The public IP question does not use the plugin.
 
   ```bash
   uv pip install --prerelease=allow "ovos-PHAL-plugin-network-manager>=1.4.0a1"
   ```
 
 - An internet connection for the public IP question. The skill sends a request to `https://api.ipify.org`.
-- On HiveMind, a permission for the satellite to send the answer of the plugin. See [HiveMind](docs/bus-messages.md#hivemind).
+- On HiveMind, the skill cannot get the network data of a satellite. See [HiveMind](docs/bus-messages.md#hivemind).
 
 The skill keeps the default runtime requirements of ovos-workshop, which include network and internet. Some setups wait for them before they load skills. Such a setup loads this skill only when both are available.
 
