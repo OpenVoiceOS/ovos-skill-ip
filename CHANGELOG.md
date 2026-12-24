@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.9.1a2](https://github.com/OpenVoiceOS/ovos-skill-ip/tree/0.9.1a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ip/compare/0.9.1a1...0.9.1a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#120](https://github.com/OpenVoiceOS/ovos-skill-ip/pull/120) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- ci: publish the alpha when a fork pull request is merged [\#117](https://github.com/OpenVoiceOS/ovos-skill-ip/pull/117) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.1a1](https://github.com/OpenVoiceOS/ovos-skill-ip/tree/0.9.1a1) (2026-12-11)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ip/compare/0.9.0a6...0.9.1a1)
@@ -392,15 +401,10 @@
 **Merged pull requests:**
 
 - Release 0.2.3a1 [\#16](https://github.com/OpenVoiceOS/ovos-skill-ip/pull/16) ([github-actions[bot]](https://github.com/apps/github-actions))
-- de-de/translate [\#15](https://github.com/OpenVoiceOS/ovos-skill-ip/pull/15) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 
 ## [0.2.2](https://github.com/OpenVoiceOS/ovos-skill-ip/tree/0.2.2) (2024-10-15)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ip/compare/0.2.2a2...0.2.2)
-
-**Merged pull requests:**
-
-- Release 0.2.2a2 [\#14](https://github.com/OpenVoiceOS/ovos-skill-ip/pull/14) ([github-actions[bot]](https://github.com/apps/github-actions))
 
 ## [0.2.2a2](https://github.com/OpenVoiceOS/ovos-skill-ip/tree/0.2.2a2) (2024-10-15)
 
@@ -409,10 +413,6 @@
 ## [0.2.2a1](https://github.com/OpenVoiceOS/ovos-skill-ip/tree/0.2.2a1) (2024-10-15)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-ip/compare/0.2.1...0.2.2a1)
-
-**Merged pull requests:**
-
-- Add Catalan translation [\#13](https://github.com/OpenVoiceOS/ovos-skill-ip/pull/13) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 
 ## [0.2.1](https://github.com/OpenVoiceOS/ovos-skill-ip/tree/0.2.1) (2024-09-23)
 
