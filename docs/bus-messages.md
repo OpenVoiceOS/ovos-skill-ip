@@ -39,7 +39,7 @@ Example:
 
 ## HiveMind
 
-On HiveMind, the skill runs on the server. The request does not reach the satellite. If PHAL on the server has the network plugin, the skill reports the network of the server. If it does not, the skill cannot get the network data. See [Errors](voice-commands.md#errors).
+On HiveMind, the skill runs on the server. The request does not reach the satellite ([issue #118](https://github.com/OpenVoiceOS/ovos-skill-ip/issues/118)). If PHAL on the server has the network plugin, the skill reports the network of the server. If it does not, the skill cannot get the network data. See [Errors](voice-commands.md#errors).
 
 ---
 

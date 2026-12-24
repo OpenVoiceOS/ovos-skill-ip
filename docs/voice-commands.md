@@ -90,7 +90,7 @@ The example is a sentence for the local IP address. The last column tells you if
 | ru-RU | "как узнать мой IP адрес" | no |
 | sv-SE | "vilken ip har du" | no |
 
-In a language with "no" in the last column, the skill says the text `network_info_unavailable` when PHAL does not answer.
+In a language with "no" in the last column, the skill says the text `network_info_unavailable` when PHAL does not answer ([issue #119](https://github.com/OpenVoiceOS/ovos-skill-ip/issues/119)).
 
 ---
 
