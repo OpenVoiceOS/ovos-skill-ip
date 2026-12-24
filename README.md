@@ -16,7 +16,7 @@ This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill tells you the IP addres
 uv pip install --prerelease=allow ovos-skill-ip
 ```
 
-Run the command in the environment that runs OpenVoiceOS, and restart OpenVoiceOS. The flag is necessary because only the prereleases of the skill ask the device for its network data.
+Run the command in the environment that runs OpenVoiceOS, and restart OpenVoiceOS. The flag is necessary because the stable release of the skill does not ask PHAL for the network data.
 
 ## Needs
 

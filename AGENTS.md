@@ -28,20 +28,21 @@ python3 docs/check_examples.py
 | :--- | :--- |
 | `.github/workflows/build-tests.yml` | `pytest test` on the built package with the `test` extra |
 | `.github/workflows/ovoscope.yml` | `pytest test/end2end/`, with the Adapt pipeline installed |
-| `.github/workflows/coverage.yml` | Coverage of `test/`, minimum 0 |
-| `.github/workflows/lint.yml` | `ruff check` |
+| `.github/workflows/coverage.yml` | `pytest test/` with the coverage of `ovos_skill_ip`, minimum 0 |
+| `.github/workflows/lint.yml` | `ruff check`, which only reports. `actionlint` on the workflow files, where a finding fails the job |
 | `.github/workflows/skill-check.yml` | Skill checks. A missing `en-US` fails the job |
 
-The other workflow files check licences, dependencies, repository health and releases.
+The other workflow files check licences, dependencies and repository health, add labels to pull requests, and preview and publish releases.
 
 ## Rules that a test enforces
 
 The tests are in `test/`.
 
 - Each locale with `.intent` files has a `test/end2end/golden_utterances_<language>.jsonl` file.
-- A golden row must reach its `intent_label`. A row in a `negative_utterances_*.jsonl` file must reach no intent of this skill.
-- The routing checks of `test/end2end/` have one gate. The run fails when less than 85 % of the checks are right (`ovoscope_min_routing_rate` in `pyproject.toml`).
-- The `en-US` dialogs of `ip`, `public_ip` and `last_ip_digits` share no phrasing, except `no_network_connection`.
+- A golden row that does not reach its `intent_label` is a misroute. A row in a `negative_utterances_*.jsonl` file that reaches an intent of this skill is also a misroute. The test of a misroute is skipped, not failed.
+- The run fails when the routing rate is below 85 % (`ovoscope_min_routing_rate` in `pyproject.toml`). The rate is the correct routes divided by the correct routes plus the misroutes. A negative row that reaches no intent of this skill does not count.
+
+- The `en-US` dialogs of `ip`, `public_ip` and `last_ip_digits` share no phrasing, except `no_network_connection`. The test does not include `network_info_unavailable`, which `ip` and `last_ip_digits` also share.
 - The PHAL request carries the session of the utterance and swaps `source` and `destination`.
 
 ## Rules
